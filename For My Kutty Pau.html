@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Kutty Pau ❤️</title>
+<style>
+    body {
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        font-family: 'Poppins', sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        color: #fff;
+        text-align: center;
+    }
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+    }
+    .message {
+        font-size: 1.5rem;
+        margin: 20px;
+        background: rgba(255,255,255,0.2);
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+    button {
+        background-color: #ff6f91;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        font-size: 1rem;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+    button:hover {
+        background-color: #ff4d6d;
+    }
+    .hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: -1;
+    }
+    .heart {
+        position: absolute;
+        color: rgba(255,255,255,0.6);
+        animation: float 6s linear infinite;
+    }
+    @keyframes float {
+        0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+        50% { opacity: 1; }
+        100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<h1>For My Dearest Kutty Pau ❤️</h1>
+<div class="message" id="messageBox">You are my sunshine on the cloudiest days ☀️</div>
+<button onclick="nextMessage()">Next 💌</button>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+    const messages = [
+        "You are my sunshine on the cloudiest days ☀️",
+        "Every heartbeat of mine whispers your name 💖",
+        "My favorite place is in your arms 🤗",
+        "You make my world magical ✨",
+        "With you, every day feels like Valentine’s Day ❤️",
+        "No words can describe how much I love you 💕",
+        "You are my forever and always 💍"
+    ];
+    let index = 0;
+
+    function nextMessage() {
+        index = (index + 1) % messages.length;
+        document.getElementById("messageBox").innerText = messages[index];
+    }
+
+    // Hearts floating
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.getElementById("hearts").appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
